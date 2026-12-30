@@ -1,0 +1,7 @@
+id,title,severity,asset,asset_criticality,internet_exposed,first_seen,cve
+F-001,Remote code execution in web framework,critical,payments-api,5,true,2026-11-20,CVE-2026-1001
+F-002,Outdated TLS library,high,internal-wiki,2,false,2026-10-01,CVE-2026-1002
+F-003,Weak cipher suite on load balancer,medium,edge-lb,4,true,2026-12-01,
+F-004,Verbose error messages,low,reporting-service,3,false,2026-12-15,
+F-005,SQL injection in admin form,high,customer-portal,5,true,2026-11-01,CVE-2026-1003
+F-006,Unpatched image library,medium,batch-worker,2,false,2026-09-15,CVE-2026-1004
