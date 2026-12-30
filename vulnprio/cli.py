@@ -8,7 +8,7 @@ from datetime import date
 
 from .enrich import load_epss, load_kev
 from .model import load_findings
-from .report import write_csv, write_markdown
+from .report import write_csv, write_html, write_markdown
 from .score import rank
 
 
@@ -25,6 +25,7 @@ def main(argv=None) -> int:
     r.add_argument("--top", type=int, default=10, help="rows to print")
     r.add_argument("--md", help="write a Markdown report here")
     r.add_argument("--csv", help="write a CSV here")
+    r.add_argument("--html", help="write a self-contained HTML report here")
     args = p.parse_args(argv)
 
     try:
@@ -53,6 +54,8 @@ def main(argv=None) -> int:
         write_markdown(rows, args.md, as_of)
     if args.csv:
         write_csv(rows, args.csv)
+    if args.html:
+        write_html(rows, args.html, as_of)
     return 0
 
 
